@@ -6,6 +6,6 @@
  * @customfunction
  */
 function USDTOINR(dollars) {
-  var indianRupee = dollars * 86;
+  const indianRupee = dollars * 86;
   return indianRupee;
 }

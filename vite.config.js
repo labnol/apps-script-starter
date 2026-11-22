@@ -5,8 +5,8 @@ import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 import viteExposeGasFunctions from './vite-plugins/gas-expose.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const filename = fileURLToPath(import.meta.url);
+const directory = dirname(filename);
 
 const targets = [
   {
@@ -23,20 +23,20 @@ export default defineConfig(({ mode }) => ({
   plugins: [viteExposeGasFunctions(), viteStaticCopy({ targets })],
   resolve: {
     alias: {
-      '@': resolve(__dirname, './src'),
+      '@': resolve(directory, './src'),
     },
   },
   build: {
     target: 'es2020',
-    minify: mode !== 'development',
-    outDir: resolve(__dirname, 'dist'),
+    minify: mode === 'development' ? false : 'oxc',
+    outDir: resolve(directory, 'dist'),
     emptyOutDir: true,
     lib: {
-      entry: resolve(__dirname, 'src/index.js'),
+      entry: resolve(directory, 'src/index.js'),
       name: 'app',
       formats: ['iife'],
     },
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         entryFileNames: 'code.js',
       },

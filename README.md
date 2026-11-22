@@ -22,8 +22,7 @@ This starter kit comes with a pre-configured set of tools to help you write high
 
 - **[Vite](https://vitejs.dev/):** A next-generation build tool that provides a fast and lean development experience.
 - **[Jest](https://jestjs.io/):** A delightful JavaScript testing framework with a focus on simplicity.
-- **[ESLint](https://eslint.org/):** A pluggable and configurable linter tool for identifying and reporting on patterns in JavaScript.
-- **[Prettier](https://prettier.io/):** An opinionated code formatter that enforces a consistent style.
+- **[`@labnol/js-config`](https://github.com/labnol/js-config):** Shared ESLint and Prettier settings. This kit loads the Apps Script preset, which already knows globals such as `SpreadsheetApp`, `Logger`, and `google.script.run`, and points Prettier at the same package. See [Linting and formatting](#linting-and-formatting).
 - **[clasp](https://github.com/google/clasp):** The official command-line tool for managing Google Apps Script projects.
 
 ## Getting Started
@@ -96,6 +95,24 @@ The main source code for your application is located in the `src` directory.
 
 You can write your code using modern JavaScript (ES6+) features. Vite will automatically transpile your code to a format that is compatible with the Google Apps Script V8 runtime.
 
+### Linting and formatting
+
+[`@labnol/js-config`](https://github.com/labnol/js-config) holds the lint and format rules for this kit.
+
+- **ESLint** loads the Apps Script preset from `eslint.config.js`. That preset defines Apps Script globals, sorts imports, lints JSON, and leaves formatting to Prettier.
+- **Prettier** is selected in `package.json` with `"prettier": "@labnol/js-config/prettier"` (120-character lines, single quotes, semicolons, LF line endings).
+
+`eslint.config.js` only adds what is specific to this kit:
+
+- Jest globals (`describe`, `it`, `expect`, and the rest) for `*.test.js` and `*.spec.js`.
+- `no-unused-vars` turned off for `functions/**/*.js`, because those files are Sheet custom functions and stay as global entry points.
+- HTML files ignored. The preset matches them, and the JavaScript parser cannot read them.
+
+```bash
+npm run lint
+npm run format
+```
+
 ## Testing
 
 This starter kit uses [Jest](https://jestjs.io/) for unit testing.
@@ -131,8 +148,8 @@ The starter kit includes several configuration files to customize the developmen
 - **`appsscript.json`:** The manifest file for your Google Apps Script project. You can use this file to specify dependencies, OAuth scopes, and other settings.
 - **`.clasp.json`:** The configuration file for `clasp`. This file specifies the `scriptId` and `rootDir` for your project.
 - **`vite.config.js`:** The configuration file for Vite. You can use this file to customize the build process.
-- **`.prettierrc`:** The configuration file for Prettier. You can use this file to customize the code formatting rules.
-- **`eslint.config.js`:** The configuration file for ESLint. You can use this file to customize the linting rules.
+- **`eslint.config.js`:** Loads the Apps Script preset from [`@labnol/js-config`](https://github.com/labnol/js-config), plus the local overrides described above.
+- **`package.json`:** Sets `"prettier": "@labnol/js-config/prettier"` so formatting uses the shared Prettier config.
 
 ## Contributing
 
@@ -140,7 +157,7 @@ Contributions, issues, and feature requests are welcome. If you are using this s
 
 ## Development Conventions
 
-- **Coding Style:** The project uses Prettier for code formatting and ESLint for linting. The configuration for these tools can be found in `.prettierrc` and `eslint.config.js` respectively.
+- **Coding Style:** ESLint and Prettier both come from [`@labnol/js-config`](https://github.com/labnol/js-config). See [Linting and formatting](#linting-and-formatting).
 - **Testing:** The project uses Jest for unit testing. Test files are located alongside the files they are testing and have a `.test.js` extension.
 - **Commits:** The project does not have a formal commit message convention, but it is recommended to follow standard practices for writing clear and descriptive commit messages.
 
