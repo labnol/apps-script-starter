@@ -51,6 +51,8 @@ Before you begin, ensure you have the following installed on your system:
     npm install
     ```
 
+    `.npmrc` sets `allow-git=root` so this install can fetch [apps-script-oauth2](https://github.com/googleworkspace/apps-script-oauth2) from GitHub. `package.json` depends on it as `github:googleworkspace/apps-script-oauth2`, and the build copies `OAuth2.gs` into `dist`.
+
 3.  **Log in to clasp:**
 
     Authorize `clasp` to manage your Google Apps Script projects using your Google account.
@@ -149,7 +151,8 @@ The starter kit includes several configuration files to customize the developmen
 - **`.clasp.json`:** The configuration file for `clasp`. This file specifies the `scriptId` and `rootDir` for your project.
 - **`vite.config.js`:** The configuration file for Vite. You can use this file to customize the build process.
 - **`eslint.config.js`:** Loads the Apps Script preset from [`@labnol/js-config`](https://github.com/labnol/js-config), plus the local overrides described above.
-- **`package.json`:** Sets `"prettier": "@labnol/js-config/prettier"` so formatting uses the shared Prettier config.
+- **`package.json`:** Sets `"prettier": "@labnol/js-config/prettier"` so formatting uses the shared Prettier config. It also depends on `apps-script-oauth2` from GitHub.
+- **`.npmrc`:** Sets `allow-git=root` so `npm install` can install that GitHub dependency.
 
 ## Contributing
 
