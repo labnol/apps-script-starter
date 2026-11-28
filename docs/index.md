@@ -1,121 +1,91 @@
-# Google Apps Script
+# Google Apps Script Starter Kit
 
-Please follow the 👉 **[step-by-step video tutorial](https://www.youtube.com/watch?v=KxdCIbeO4Uk)** 👈 to get started with Apps Script development inside Visual Studio Code. It is recommended that you install the [Extension Pack](https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script) for working with Apps Script files in VS Code.
+[![Google Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-V8-blue)](https://developers.google.com/apps-script)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](https://github.com/labnol/apps-script-starter/blob/master/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/labnol/apps-script-starter/pulls)
 
-You can build Google Workspace add-ons (for Google Docs, Slides, Gmail and Google Sheets), web applications and workflow automation routines with next-generation JavaScript.
+Write Google Apps Script in VS Code with modern JavaScript, ES modules, tests and linting. Vite bundles your code into one file, and [clasp](https://github.com/google/clasp) uploads it to your Apps Script project. [Digital Inspiration](https://digitalinspiration.com/) uses this kit to build [Mail Merge](https://workspace.google.com/marketplace/app/mail_merge_with_attachments/223404411203), [Form Notifications](https://workspace.google.com/marketplace/app/email_notifications_for_google_forms/984866591130) and [Document Studio](https://workspace.google.com/marketplace/app/document_studio/429444628321).
 
-This kit is used by [Digital Inspiration](https://digitalinspiration.com/) for building popular Google add-ons including [Gmail Mail Merge](https://workspace.google.com/marketplace/app/mail_merge_with_attachments/223404411203), [Google Forms Notifications](https://workspace.google.com/marketplace/app/email_notifications_for_google_forms/984866591130) and [Document Studio](https://workspace.google.com/marketplace/app/document_studio/429444628321).
+![Google Apps Script Development with ES6](https://raw.githubusercontent.com/labnol/apps-script-starter/master/images/google-apps-script-development.png)
 
-![Google Apps Script Development with ES6](../images/google-apps-script-development.png)
+## Quick start
 
-## Build with Google Apps Script 🚀
-
-Setting up a modern development environment for building [Google Apps Script](https://www.labnol.org/topic/google-apps-script/) projects is easy and quick (**[video tutorial](https://www.youtube.com/watch?v=KxdCIbeO4Uk)**).
-
-You do need to install `node.js` (version 16 or later) which includes the npm package manager.
-
-### 📦 Getting Started
-
-**1.** Clone the repository and install npm dependencies and [utilities](../TOOLS.md).
-
-```bash
-git clone --depth=1 https://github.com/labnol/apps-script-starter gas-project
-cd gas-project
-npm install
-```
-
-Update: The `git clone` command adds a .git folder to your folder that pertains to the Apps Script Starter project and not your local project. You should either re-init the repository or use `degit` to clone the repository.
+You need [Node.js](https://nodejs.org/) 20.19 or later, and the Apps Script API turned on in your [Apps Script settings](https://script.google.com/home/usersettings). clasp cannot create or push projects without it.
 
 ```bash
 npx degit labnol/apps-script-starter my-project
-```
-
-**2.** Log in to Google clasp and authorize using your Google account.
-
-```bash
+cd my-project
+npm install
 npx clasp login
-```
-
-**3.** Create a new Google Script bound to a Google Sheet (or set the type as standalone to create a standalone script in your Google Drive)
-
-```bash
-npx clasp create --type sheets --title "My Apps Script Project" --rootDir ./dist
-```
-
-**4.** Include the necessary [OAuth Scopes](../scopes.md) in the [appsscript.json](../appsscript.json) file
-
-**5.** Deploy the project
-
-```bash
+npx clasp create --type sheets --title "My Project" --rootDir dist
 npm run deploy
+npx clasp open-script
 ```
 
-The `dist` directory contains the bundled code that is pushed to Google Apps Script.
+`clasp create` makes a new Google Sheet with a bound script and writes `.clasp.json`. Use `--type standalone` for a script without a file, or `npx clasp clone <scriptId> --rootDir dist` to use a project you already have.
 
-![Google Apps Script - Setup Development Environment](../images/npm-install.gif)
+## How it works
 
-#### Enable JavaScript v8 Runtime
-
-Inside the Google Apps Script editor, select View > Show project manifest to open the `appsscript.json` manifest file in the editor. Add a new `runtimeVersion` field and set the value to `V8`. Save your script.
-
-![Google Apps Script - v8 Runtime](../images/apps-script-v8.png)
-
-### The .claspignore file
-
-The `.claspignore` file allows you to specify file and directories that you do not wish to not upload to your Google Apps Script project via `clasp push`.
-
-The default `.claspignore` file in the Apps Script Starter kit will push all the JS and HTML inside the `rootDir` folder and ignore all the other files.
-
-## :beginner: Using Git with Google Apps Script
-
-![Google Apps Script - Github](../images/github-apps-script.png)
-
-Create a new repository in Github and make a note of the URL of the new repository. Next, open the terminal and run the above commands to push your Apps Script project to Github.
-
-## Custom Google Sheet functions
-
-Please read [the tutorial](../FUNCTIONS.md) on how to write custom functions for Google Sheets using Apps Script.
-
-## Testing your Google Apps Script code
-
-You can run tests with jest using
-
-```bash
-npm run test
-```
-
-This has limitations:
-
-- You _can_ test code that has no dependencies to Google App Script code, e.g.
+Apps Script can only call top-level global functions. Vite bundles `src/` into `dist/code.js`, and a small plugin ([`vite-plugins/gas-expose.js`](https://github.com/labnol/apps-script-starter/blob/master/vite-plugins/gas-expose.js)) adds a global function for **each export of `src/index.js`**. If a function is not exported there, Apps Script cannot call it.
 
 ```js
-const hasCpuTime = () => !(Date.now() - START_TIME > ONE_MINUTE * 4);
+// src/index.js
+import { getGmailAliases } from './server/gmail.js';
+import { doGet } from './server/webapp.js';
+
+// doGet serves the web app. getGmailAliases can be called from the HTML with google.script.run.
+// Add triggers such as onOpen or onEdit to this list the same way.
+export { doGet, getGmailAliases };
 ```
 
-- You _can not_ test code that has dependencies to Google App Script code, e.g.
+Some files are copied into `dist/` as they are, without bundling:
 
-```js
-function notTestable() {
-    Logger.log("notTestable"); // <-- Google Apps Script function. Not callable in dev
-    SpreadsheetApp.getUi(); // <-- Google Apps Script function. Not callable in dev
-    ...
-}
+- `functions/*.js`: [custom functions](https://github.com/labnol/apps-script-starter/blob/master/FUNCTIONS.md) for Google Sheets, such as `=DOUBLE(A1)`. Sheets needs them as plain global functions with a JSDoc `@customfunction` tag.
+- `src/html/*.html`: HTML for web apps, sidebars and dialogs. Load them by file name, for example `HtmlService.createHtmlOutputFromFile('index')`.
+- `appsscript.json`: the project manifest. It also loads Apps Script libraries such as [OAuth2](https://github.com/googleworkspace/apps-script-oauth2).
+
+## Commands
+
+| Command                 | What it does                                                      |
+| ----------------------- | ----------------------------------------------------------------- |
+| `npm run dev`           | Rebuilds `dist/` when a file changes. It does not upload.         |
+| `npm run deploy`        | Builds and pushes `dist/` to Apps Script.                         |
+| `npm test`              | Runs the Jest tests (`*.test.js`, next to the code they test).    |
+| `npm run lint`          | Checks the code with ESLint.                                      |
+| `npm run format`        | Formats the code with Prettier.                                   |
+| `npx clasp open-script` | Opens the project in the Apps Script editor.                      |
+| `npx clasp open-logs`   | Opens the execution logs.                                         |
+| `npx clasp deploy`      | Creates a versioned deployment, for example to publish a web app. |
+
+To upload on every save, run `npm run dev` in one terminal and `npx clasp push --watch` in another.
+
+Tests run in Node, where Apps Script services such as `SpreadsheetApp` do not exist. Keep the logic in plain functions you can test, as [`http.test.js`](https://github.com/labnol/apps-script-starter/blob/master/src/server/http.test.js) does, or mock the services.
+
+## Project layout
+
+```
+src/index.js         Exports that become global functions
+src/server/          Server-side code
+src/html/            HTML files, copied as-is
+functions/           Sheets custom functions, copied as-is
+appsscript.json      Manifest: scopes, services, libraries, web app settings
+vite.config.js       Build settings (output folder, minify, copied files)
+eslint.config.js     Lint rules from @labnol/js-config, plus local overrides
 ```
 
-Check out [jest 'expects' here](https://jestjs.io/docs/expect)
+## Edit the manifest first
 
-## :fire: Meet the Developer
+The sample [`appsscript.json`](https://github.com/labnol/apps-script-starter/blob/master/appsscript.json) is an example. Change it before you deploy:
 
-<img align="left" width="100" height="100" src="https://pbs.twimg.com/profile_images/1320276905271070727/zQUrdqxO_200x200.jpg">
+- **`oauthScopes`**: list every scope your code needs. When this field is set, Apps Script grants only these scopes. See [scopes.md](https://github.com/labnol/apps-script-starter/blob/master/scopes.md) for the full list.
+- **`timeZone`**: set your own time zone. The sample uses `Asia/Calcutta`.
+- **`webapp`**: the sample lets anyone open the web app, and it runs as the user who opens it. Change `access` if you don't want that.
+- **`enabledAdvancedServices`** and **`libraries`**: remove the ones you don't use. The sample turns on the advanced Gmail and Drive services, and adds the OAuth1 and OAuth2 libraries.
 
-[Amit Agarwal](https://www.labnol.org/about) is a web geek, Google Developers Expert (Google Workspace, Google Apps Script) and author of [labnol.org](https://www.labnol.org/), a popular tech how-to website.
+## Linting and formatting
 
-He frequently uses [Google Apps Script](https://www.labnol.org/topic/google-apps-script) to automate workflows and enhance productivity. Reach him on [Twitter](https://twitter.com/labnol) or email `amit@labnol.org`
+ESLint and Prettier settings come from [`@labnol/js-config`](https://github.com/labnol/js-config). Its Apps Script preset already knows globals such as `SpreadsheetApp` and `google.script.run`. Install the [VS Code extension pack](https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script) to see lint errors and format on save.
 
-### :cherry_blossom: Contribution
+## License
 
-Contributions and feature requests are welcome. If you are using the Google Apps Script starter package and fixed a bug for yourself, please consider submitting a PR!
-
-### :lock: License
-
-[MIT License](https://github.com/labnol/apps-script-starter/blob/master/LICENSE) (c) [Amit Agarwal](https://www.labnol.org/about/)
+MIT. See [LICENSE](https://github.com/labnol/apps-script-starter/blob/master/LICENSE). Built by [Amit Agarwal](https://www.labnol.org/about) at [Digital Inspiration](https://digitalinspiration.com/). The [video tutorial](https://www.youtube.com/watch?v=KxdCIbeO4Uk) is from 2019 and shows an older webpack version of this kit.
