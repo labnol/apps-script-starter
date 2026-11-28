@@ -1,8 +1,5 @@
 {
   "author": "Amit Agarwal <amit@labnol.org> (https://www.labnol.org)",
-  "dependencies": {
-    "apps-script-oauth2": "github:googleworkspace/apps-script-oauth2"
-  },
   "description": "Setup a local development environment for Google Apps Script with Visual Studio Code or Cursor",
   "devDependencies": {
     "@google/clasp": "^3.4.1",
