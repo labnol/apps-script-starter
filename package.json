@@ -6,7 +6,7 @@
   "description": "Setup a local development environment for Google Apps Script with Visual Studio Code or Cursor",
   "devDependencies": {
     "@google/clasp": "^3.4.1",
-    "@labnol/js-config": "^1.0.1",
+    "@labnol/js-config": "^2.0.1",
     "@types/google-apps-script": "^2.0.15",
     "jest": "^30.5.2",
     "query-string": "^10.0.0",
