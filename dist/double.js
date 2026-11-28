@@ -8,7 +8,6 @@
 function DOUBLE(input) {
   if (input.map) {
     return input.map(DOUBLE); // Recurse over array if so.
-  } else {
-    return input * 2;
   }
+  return input * 2;
 }

@@ -3,7 +3,7 @@
  * Append top-level function declarations so Apps Script can call the IIFE exports.
  * @returns {import('vite').Plugin}
  */
-const viteExposeGasFunctions = () => {
+export const viteExposeGasFunctions = () => {
   let globalName;
 
   return {
@@ -39,5 +39,3 @@ const viteExposeGasFunctions = () => {
     },
   };
 };
-
-export default viteExposeGasFunctions;
