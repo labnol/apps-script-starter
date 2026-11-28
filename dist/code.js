@@ -2,9 +2,9 @@ var app = (function (e) {
   Object.defineProperty(e, Symbol.toStringTag, { value: `Module` });
   var t = Object.defineProperty,
     n = (e, n) => {
-      let r = {};
+      let r = Object.setPrototypeOf({}, null);
       for (var i in e) t(r, i, { get: e[i], enumerable: !0 });
-      return (n || t(r, Symbol.toStringTag, { value: `Module` }), r);
+      return (n & 1 || t(r, Symbol.toStringTag, { value: `Module` }), n & 2 ? r : Object.preventExtensions(r));
     },
     r = () => {
       try {
@@ -26,9 +26,7 @@ var app = (function (e) {
     else
       for (let r of Reflect.ownKeys(e)) {
         let i = Object.getOwnPropertyDescriptor(e, r);
-        if (!i?.enumerable) continue;
-        let a = e[r];
-        t(r, a, e) && Object.defineProperty(n, r, i);
+        i?.enumerable && t(r, e[r], e) && Object.defineProperty(n, r, i);
       }
     return n;
   }
