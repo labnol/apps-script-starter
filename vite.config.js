@@ -9,11 +9,6 @@ const filename = fileURLToPath(import.meta.url);
 const directory = dirname(filename);
 
 const targets = [
-  {
-    src: 'node_modules/apps-script-oauth2/dist/OAuth2.gs',
-    dest: '.',
-    rename: { stripBase: true },
-  },
   { src: 'src/html/*.html', dest: '.', rename: { stripBase: true } },
   { src: 'functions/**/*.js', dest: '.', rename: { stripBase: true } },
   { src: 'appsscript.json', dest: '.', rename: { stripBase: true } },
