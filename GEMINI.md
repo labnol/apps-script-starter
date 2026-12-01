@@ -10,7 +10,7 @@ The project is designed to build Google Workspace add-ons for applications like 
 - **JavaScript (ES6+):** The primary programming language.
 - **Node.js:** Used for managing dependencies and running build scripts.
 - **Vite:** A modern build tool that bundles the JavaScript and other assets for deployment.
-- **Jest:** A testing framework for writing and running unit tests.
+- **Node.js test runner:** `node:test` runs the unit tests.
 - **ESLint:** A linter to enforce code quality and style.
 - **Prettier:** A code formatter to maintain a consistent code style.
 - **clasp:** The official command-line tool for managing Google Apps Script projects.
@@ -57,5 +57,5 @@ The following commands are used to build, test, and deploy the project:
 ## Development Conventions
 
 - **Coding Style:** The project uses Prettier for code formatting and ESLint for linting, both from `@labnol/js-config`. ESLint is wired up in `eslint.config.js`, and Prettier is set in `package.json`.
-- **Testing:** The project uses Jest for unit testing. Test files are located alongside the files they are testing and have a `.test.js` extension.
+- **Testing:** The project uses the Node.js test runner (`node:test`). Test files are located alongside the files they are testing and have a `.test.js` extension.
 - **Commits:** The project does not have a formal commit message convention, but it is recommended to follow standard practices for writing clear and descriptive commit messages.

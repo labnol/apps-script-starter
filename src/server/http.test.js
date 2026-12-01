@@ -1,9 +1,12 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
 import queryString from 'query-string';
 
 import { createQueryString } from './http.js';
 
 describe('createQueryString', () => {
-  it('should create a query string from an object', () => {
+  it('creates a query string from an object', () => {
     const baseUrl = 'https://example.com';
     const data = {
       name: 'amit',
@@ -12,6 +15,6 @@ describe('createQueryString', () => {
     };
     const url = createQueryString(baseUrl, data);
     const parsed = queryString.parse(url.split('?')[1], { arrayFormat: 'bracket' });
-    expect(parsed).toEqual(data);
+    assert.deepEqual({ ...parsed }, data);
   });
 });

@@ -50,7 +50,7 @@ Some files are copied into `dist/` as they are, without bundling:
 | ----------------------- | ----------------------------------------------------------------- |
 | `npm run dev`           | Rebuilds `dist/` when a file changes. It does not upload.         |
 | `npm run deploy`        | Builds and pushes `dist/` to Apps Script.                         |
-| `npm test`              | Runs the Jest tests (`*.test.js`, next to the code they test).    |
+| `npm test`              | Runs the Node.js tests (`*.test.js`, next to the code they test). |
 | `npm run lint`          | Checks the code with ESLint.                                      |
 | `npm run format`        | Formats the code with Prettier.                                   |
 | `npx clasp open-script` | Opens the project in the Apps Script editor.                      |

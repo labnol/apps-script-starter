@@ -5,7 +5,7 @@ export default [
   ...appsScript,
   {
     files: ['**/*.test.js', '**/*.spec.js'],
-    languageOptions: { globals: { ...globals.jest, ...globals.node } },
+    languageOptions: { globals: globals.node },
     rules: {
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: true }],
       'no-console': 'off',
