@@ -1,3 +1,4 @@
+/* exported DOUBLE */
 /**
  * Multiplies the input value by 2.
  *

@@ -3,11 +3,12 @@
   "description": "Setup a local development environment for Google Apps Script with Visual Studio Code or Cursor",
   "devDependencies": {
     "@google/clasp": "^3.4.1",
-    "@labnol/js-config": "^2.0.1",
-    "@types/google-apps-script": "^2.0.15",
+    "@labnol/js-config": "^3.0.0",
+    "@types/google-apps-script": "^2.0.18",
+    "globals": "^17.14.0",
     "jest": "^30.5.2",
     "query-string": "^10.0.0",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-static-copy": "^4.1.1"
   },
   "homepage": "https://digitalinspiration.com/",

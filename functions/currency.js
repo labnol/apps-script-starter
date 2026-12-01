@@ -1,3 +1,4 @@
+/* exported USDTOINR */
 /**
  * Converts US dollars to Indian Rupee.
  *
