@@ -25,6 +25,7 @@
     "format": "prettier --write .",
     "lint": "eslint .",
     "postbuild": "npx prettier --write dist/**/*.js",
+    "preupload": "npm test",
     "test": "node --test",
     "upload": "npx clasp push"
   },
