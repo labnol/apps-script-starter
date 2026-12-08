@@ -29,6 +29,31 @@
           <small>amit@labnol.org</small>
         </p>
       </div>
+      <div class="section">
+        <h5>Your Gmail aliases</h5>
+        <ul id="aliases" class="collection" aria-live="polite">
+          <li class="collection-item">Loading…</li>
+        </ul>
+      </div>
     </div>
+    <script>
+      const list = document.getElementById('aliases');
+
+      const show = (lines) => {
+        const items = lines.map((line) => {
+          const item = document.createElement('li');
+          item.className = 'collection-item';
+          item.textContent = line;
+          return item;
+        });
+        list.replaceChildren(...items);
+      };
+
+      // google.script.run calls any function exported from src/index.js, here getGmailAliases.
+      google.script.run
+        .withSuccessHandler(show)
+        .withFailureHandler((error) => show([error.message]))
+        .getGmailAliases();
+    </script>
   </body>
 </html>

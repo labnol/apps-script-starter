@@ -3,12 +3,15 @@
   "description": "Setup a local development environment for Google Apps Script with Visual Studio Code or Cursor",
   "devDependencies": {
     "@google/clasp": "^3.4.1",
-    "@labnol/js-config": "^3.0.0",
+    "@labnol/js-config": "^3.0.3",
     "@types/google-apps-script": "^2.0.18",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "query-string": "^10.0.0",
-    "vite": "^8.4.0",
+    "vite": "^8.4.2",
     "vite-plugin-static-copy": "^4.1.1"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   },
   "homepage": "https://digitalinspiration.com/",
   "keywords": [
@@ -25,9 +28,10 @@
     "format": "prettier --write .",
     "lint": "eslint .",
     "postbuild": "npx prettier --write dist/**/*.js",
+    "preupload": "npm test",
     "test": "node --test",
     "upload": "npx clasp push"
   },
   "type": "module",
-  "version": "15.0.0"
+  "version": "15.1.0"
 }
